@@ -40,56 +40,17 @@ It covers three primary subsystems on branch **`main1`**:
 
 ## 2. System Architecture
 
-```mermaid
-flowchart TD
-    subgraph MAIN ["branch: main (Docs Hub)"]
-        M_README["README.md + assets/"]
-    end
-
-    subgraph ML ["DATASET_ML/"]
-        COL["DATASET_COLLECT.py (OpenCV Capture)"]
-        ROCK["ROCK_CLASS/
-FINAL_TRAIN_CODE (1).py (MobileNetV2)
-FINAL_TEST_CODE (1).py (YOLO + Keras)
-ROCK_DETECT_YOLO.pt"]
-        SOIL["SOIL_CLASS/
-SOIL_ML_TRAIN.py (324L)
-TEST_SOIL.py (Threaded Live Test)"]
-        COL --> ROCK & SOIL
-    end
-
-    subgraph JOY ["JOYSTICK_SIMULATION/"]
-        JS["JOYSTICK_BUTTON_MAPPING.py (Pygame + Matplotlib)"]
-        IMG["JOY_IMG_USED/ (CAR.jpeg, BIKE.jpeg)"]
-    end
-
-    subgraph RPT ["REPORT_NODE/"]
-        NORM["NORMAL_REPORT_GENERATION.py (PyMuPDF + PIL)"]
-        ROSN["ROS_REPORT_GENERATION.py (rclpy Node)"]
-    end
-
-    ROCK & SOIL --> ROSN
-    JS -.->|"Teleop Mapping"| ROSN
-```
+<p align="center">
+  <img src="./assets/system_architecture.svg" alt="ROS2_WORK Subsystem Architecture" width="100%" />
+</p>
 
 ---
 
 ## 3. Data & Inference Flow
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Cam as Rover Camera
-    participant YOLO as YOLOv8 (ROCK_DETECT_YOLO.pt)
-    participant CNN as Keras MobileNetV2 / Soil CNN
-    participant ROS as ROS_REPORT_GENERATION.py (rclpy)
-    participant PDF as Mission PDF (PyMuPDF)
-
-    Cam->>YOLO: Live frame
-    YOLO->>CNN: Cropped rock/soil ROI
-    CNN-->>ROS: Publish classification summary (std_msgs/String)
-    ROS->>PDF: Append timestamped entry & embedded snapshot
-```
+<p align="center">
+  <img src="./assets/ros2_sequence.svg" alt="ROS 2 Vision Inference and PDF Telemetry Flow" width="100%" />
+</p>
 
 ---
 

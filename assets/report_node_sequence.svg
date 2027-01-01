@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260" width="1100" height="260" role="img" aria-label="ROS2 Report Node Topic Sequence Diagram">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', system-ui, sans-serif; }
+      .c { font-family: 'Cascadia Code', Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="1100" height="260" rx="16" fill="#0b131e" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="28" y="34" class="t" font-size="18" font-weight="700" fill="#dcfce7">ROS_REPORT_GENERATION.py — Topic Handshake Sequence</text>
+
+  <!-- Lifelines -->
+  <rect x="44" y="54" width="180" height="34" rx="8" fill="#23160f" stroke="#fb923c" stroke-width="1.3"/>
+  <text x="134" y="76" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#ffedd5">Operator Terminal</text>
+  <line x1="134" y1="88" x2="134" y2="236" stroke="#475569" stroke-dasharray="4 4"/>
+
+  <rect x="456" y="54" width="190" height="34" rx="8" fill="#0d2233" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="551" y="76" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#e0f2fe">Workstation pdf_node</text>
+  <line x1="551" y1="88" x2="551" y2="236" stroke="#475569" stroke-dasharray="4 4"/>
+
+  <rect x="866" y="54" width="190" height="34" rx="8" fill="#12261a" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="961" y="76" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#dcfce7">Jetson / Rover</text>
+  <line x1="961" y1="88" x2="961" y2="236" stroke="#475569" stroke-dasharray="4 4"/>
+
+  <!-- Step 1 -->
+  <line x1="134" y1="118" x2="544" y2="118" stroke="#fb923c" stroke-width="2" marker-end="url(#a2)"/>
+  <circle r="4" fill="#fdba74"><animateMotion dur="2s" repeatCount="indefinite" path="M134,118 L544,118"/></circle>
+  <text x="339" y="111" text-anchor="middle" class="c" font-size="11" fill="#fed7aa">1. Type 'c' to approve PDF creation</text>
+
+  <!-- Step 2 -->
+  <line x1="551" y1="150" x2="954" y2="150" stroke="#38bdf8" stroke-width="2" marker-end="url(#a2)"/>
+  <circle r="4" fill="#7dd3fc"><animateMotion dur="2s" begin="0.5s" repeatCount="indefinite" path="M551,150 L954,150"/></circle>
+  <text x="752" y="143" text-anchor="middle" class="c" font-size="11" fill="#bae6fd">2. Publish std_msgs/String('c') → /approve</text>
+
+  <!-- Step 3 -->
+  <line x1="961" y1="184" x2="558" y2="184" stroke="#4ade80" stroke-width="2" marker-end="url(#a2)"/>
+  <circle r="4" fill="#86efac"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M961,184 L558,184"/></circle>
+  <text x="760" y="177" text-anchor="middle" class="c" font-size="11" fill="#bbf7d0">3. JSON packets (22 keys + 3 base64 imgs) → /pdf_data</text>
+
+  <!-- Step 4 -->
+  <rect x="424" y="202" width="254" height="30" rx="8" fill="#12261a" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="551" y="221" text-anchor="middle" class="c" font-size="11" fill="#86efac">4. Save Site_Analysis_Report_Final.pdf</text>
+</svg>

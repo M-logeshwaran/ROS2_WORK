@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="ROS2_WORK animated Mars rover robotics hero banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="52%" stop-color="#13192b"/>
+      <stop offset="100%" stop-color="#2a1410"/>
+    </linearGradient>
+    <linearGradient id="titleG" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="marsGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#475569" opacity="0.45"/>
+    </pattern>
+    <style>
+      .t { font-family: 'Segoe UI', system-ui, sans-serif; }
+      .c { font-family: 'Cascadia Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="340" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="340" rx="20" fill="url(#dots)"/>
+
+  <circle cx="960" cy="170" r="210" fill="url(#marsGlow)">
+    <animate attributeName="r" values="200;228;200" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="210" cy="95" r="170" fill="url(#cyanGlow)"/>
+
+  <!-- Subtle corner brackets -->
+  <path d="M24 54 L24 24 L54 24" fill="none" stroke="#fb923c" stroke-width="2.5"/>
+  <path d="M1146 24 L1176 24 L1176 54" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M24 286 L24 316 L54 316" fill="none" stroke="#facc15" stroke-width="2.5"/>
+  <path d="M1146 316 L1176 316 L1176 286" fill="none" stroke="#fb923c" stroke-width="2.5"/>
+
+  <!-- Status pill -->
+  <rect x="64" y="48" width="268" height="28" rx="14" fill="#171324" stroke="#475569" stroke-width="1"/>
+  <circle cx="82" cy="62" r="5" fill="#fb923c">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="96" y="66" class="c" font-size="11.5" fill="#fed7aa" letter-spacing="0.8">ROS 2 • ROVER SCIENCE TOOLKIT</text>
+
+  <!-- Title -->
+  <text x="64" y="138" class="t" font-size="58" font-weight="800" fill="url(#titleG)" letter-spacing="2">ROS2_WORK</text>
+  <text x="64" y="182" class="t" font-size="21" fill="#e2e8f0" font-weight="500">Field-ready robotics &amp; computer-vision tools for planetary rover missions</text>
+  <text x="64" y="214" class="t" font-size="15" fill="#94a3b8">Sharp-frame dataset capture • Rock &amp; soil AI classifiers • Joystick control sim • Automated ROS 2 PDF reports</text>
+
+  <!-- Module Pills -->
+  <g transform="translate(64, 248)">
+    <rect x="0" y="0" width="206" height="46" rx="10" fill="#23160f" stroke="#fb923c" stroke-width="1.3"/>
+    <text x="16" y="21" class="t" font-size="13.5" font-weight="700" fill="#ffedd5">DATASET_ML</text>
+    <text x="16" y="36" class="c" font-size="10.5" fill="#fdba74">YOLOv8 • Keras • LBP</text>
+
+    <rect x="220" y="0" width="224" height="46" rx="10" fill="#0d2233" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="236" y="21" class="t" font-size="13.5" font-weight="700" fill="#e0f2fe">JOYSTICK_SIMULATION</text>
+    <text x="236" y="36" class="c" font-size="10.5" fill="#7dd3fc">pygame • matplotlib</text>
+
+    <rect x="458" y="0" width="206" height="46" rx="10" fill="#172419" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="474" y="21" class="t" font-size="13.5" font-weight="700" fill="#dcfce7">REPORT_NODE</text>
+    <text x="474" y="36" class="c" font-size="10.5" fill="#86efac">rclpy • PyMuPDF (fitz)</text>
+  </g>
+
+  <!-- Animated Orbital / Lidar Telemetry Emblem -->
+  <g transform="translate(960, 170)">
+    <circle cx="0" cy="0" r="108" fill="none" stroke="#fb923c" stroke-width="1.2" stroke-dasharray="8 8" opacity="0.55">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="78" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5 6" opacity="0.6">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Mars planet core -->
+    <circle cx="0" cy="0" r="46" fill="#9a3412" stroke="#fdba74" stroke-width="1.6"/>
+    <ellipse cx="-12" cy="-10" rx="11" ry="6" fill="#7c2d12" opacity="0.65"/>
+    <circle cx="14" cy="14" r="8" fill="#7c2d12" opacity="0.55"/>
+    <ellipse cx="10" cy="-16" rx="6" ry="4" fill="#c2410c" opacity="0.6"/>
+    <!-- Orbiting telemetry satellite -->
+    <g>
+      <circle cx="108" cy="0" r="6" fill="#38bdf8"/>
+      <circle cx="108" cy="0" r="10" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.6"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
+    </g>
+    <!-- Floating HUD chips -->
+    <g transform="translate(-145, -90)">
+      <rect width="108" height="24" rx="6" fill="#0d2233" stroke="#38bdf8" stroke-width="1"/>
+      <text x="10" y="16" class="c" font-size="10.5" fill="#7dd3fc">/pdf_data LIVE</text>
+      <animateTransform attributeName="transform" type="translate" values="-145,-90;-145,-96;-145,-90" dur="3.5s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(36, 74)">
+      <rect width="112" height="24" rx="6" fill="#23160f" stroke="#fb923c" stroke-width="1"/>
+      <text x="10" y="16" class="c" font-size="10.5" fill="#fdba74">4 Rock • 4 Soil</text>
+      <animateTransform attributeName="transform" type="translate" values="36,74;36,68;36,74" dur="3.9s" repeatCount="indefinite"/>
+    </g>
+  </g>
+</svg>

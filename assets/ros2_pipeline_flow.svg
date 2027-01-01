@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 310" width="1180" height="310" role="img" aria-label="ROS2_WORK End-to-End Mission Pipeline">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', system-ui, sans-serif; }
+      .c { font-family: 'Cascadia Code', Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="1180" height="310" rx="18" fill="#0b101d" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="34" y="38" class="t" font-size="20" font-weight="700" fill="#f1f5f9">Mission Workflow: Capture → Classify → Report</text>
+  <text x="34" y="59" class="t" font-size="12.5" fill="#94a3b8">How the three modules in ROS2_WORK connect in a rover science field test</text>
+
+  <!-- Paths -->
+  <path d="M222,140 L288,108" stroke="#fb923c" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M222,162 L288,194" stroke="#facc15" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M558,108 L636,144" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M558,194 L636,158" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M878,151 L944,151" stroke="#4ade80" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Animated packets -->
+  <circle r="4.5" fill="#fdba74"><animateMotion dur="1.8s" repeatCount="indefinite" path="M222,140 L288,108"/></circle>
+  <circle r="4.5" fill="#fde047"><animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite" path="M222,162 L288,194"/></circle>
+  <circle r="4.5" fill="#7dd3fc"><animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite" path="M558,108 L636,144"/></circle>
+  <circle r="4.5" fill="#7dd3fc"><animateMotion dur="1.8s" begin="0.8s" repeatCount="indefinite" path="M558,194 L636,158"/></circle>
+  <circle r="5" fill="#86efac"><animateMotion dur="1.4s" begin="1.0s" repeatCount="indefinite" path="M878,151 L944,151"/></circle>
+
+  <!-- Stage 1: Capture -->
+  <rect x="34" y="96" width="188" height="110" rx="14" fill="#172033" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="50" y="122" class="c" font-size="10.5" fill="#cbd5e1">01 • CAPTURE</text>
+  <text x="50" y="146" class="t" font-size="15" font-weight="700" fill="#f8fafc">USB Camera</text>
+  <text x="50" y="166" class="t" font-size="11.5" fill="#94a3b8">10 FPS sharp-only saver</text>
+  <text x="50" y="182" class="c" font-size="10" fill="#7dd3fc">Laplacian ≥ 120.0</text>
+  <text x="50" y="196" class="c" font-size="10" fill="#64748b">DATASET_COLLECT.py</text>
+
+  <!-- Stage 2A: Rock -->
+  <rect x="292" y="72" width="266" height="72" rx="12" fill="#23160f" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="310" y="96" class="c" font-size="10.5" fill="#fdba74">02A • ROCK_CLASS</text>
+  <text x="310" y="116" class="t" font-size="14" font-weight="700" fill="#ffedd5">YOLOv8 + MobileNetV2 Fusion</text>
+  <text x="310" y="133" class="t" font-size="11" fill="#fed7aa">gravel • pebble • red_brick • unknown</text>
+
+  <!-- Stage 2B: Soil -->
+  <rect x="292" y="158" width="266" height="72" rx="12" fill="#241e0b" stroke="#facc15" stroke-width="1.5"/>
+  <text x="310" y="182" class="c" font-size="10.5" fill="#fde047">02B • SOIL_CLASS</text>
+  <text x="310" y="202" class="t" font-size="14" font-weight="700" fill="#fef9c3">EfficientNetV2B0 + LBP CNN</text>
+  <text x="310" y="219" class="t" font-size="11" fill="#fef08a">alluvial • black • laterite • red</text>
+
+  <!-- Stage 3: ROS 2 Node -->
+  <rect x="640" y="96" width="238" height="110" rx="14" fill="#0d2233" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="658" y="122" class="c" font-size="10.5" fill="#7dd3fc">03 • REPORT_NODE</text>
+  <text x="658" y="146" class="t" font-size="15" font-weight="700" fill="#e0f2fe">ROS 2 pdf_node</text>
+  <text x="658" y="166" class="c" font-size="10.5" fill="#bae6fd">pub: /approve ('c')</text>
+  <text x="658" y="182" class="c" font-size="10.5" fill="#bae6fd">sub: /pdf_data (JSON)</text>
+  <text x="658" y="198" class="t" font-size="11" fill="#94a3b8">22 fields + 3 base64 images</text>
+
+  <!-- Stage 4: PDF -->
+  <rect x="948" y="96" width="198" height="110" rx="14" fill="#12261a" stroke="#4ade80" stroke-width="1.6"/>
+  <text x="966" y="122" class="c" font-size="10.5" fill="#86efac">04 • OUTPUT</text>
+  <text x="966" y="146" class="t" font-size="15" font-weight="700" fill="#dcfce7">Field Report PDF</text>
+  <text x="966" y="167" class="t" font-size="11.5" fill="#bbf7d0">A4 layout via PyMuPDF</text>
+  <text x="966" y="186" class="c" font-size="9.5" fill="#4ade80">Site_Analysis_Report_</text>
+  <text x="966" y="199" class="c" font-size="9.5" fill="#4ade80">Final.pdf</text>
+
+  <!-- Separate Joystick Sim strip -->
+  <rect x="34" y="250" width="1112" height="40" rx="10" fill="#131a29" stroke="#334155"/>
+  <circle cx="58" cy="270" r="5" fill="#a78bfa">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="72" y="274" class="t" font-size="12.5" fill="#cbd5e1"><tspan font-weight="700" fill="#e9d5ff">Standalone Test Tool — JOYSTICK_SIMULATION:</tspan> Verifies physical gamepad axes (0, 1) &amp; buttons (0 = exit, 11 = toggle Bike/Car sprite) before rover driving.</text>
+</svg>
